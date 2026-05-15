@@ -73,30 +73,30 @@ export function Services() {
           {services.map((service) => (
             <div
               key={service.number}
-              className="service-row animate-on-scroll cursor-pointer border-b border-border py-6 lg:py-8"
+              className="group service-row animate-on-scroll cursor-pointer border-b border-border py-6 lg:py-8 transition-colors duration-300 hover:bg-foreground"
             >
               <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-6 lg:gap-10">
                   <span
-                    className="text-2xl font-bold text-muted-foreground lg:text-3xl"
+                    className="text-2xl font-bold text-muted-foreground lg:text-3xl transition-colors duration-300 group-hover:text-background"
                     style={{ fontFamily: "var(--font-syne)" }}
                   >
                     {service.number}
                   </span>
                   <div>
                     <h3
-                      className="text-lg font-semibold tracking-tight lg:text-xl"
+                      className="text-lg font-semibold tracking-tight lg:text-xl transition-colors duration-300 group-hover:text-background"
                       style={{ fontFamily: "var(--font-syne)" }}
                     >
                       {service.name}
                     </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-1 text-sm text-muted-foreground transition-colors duration-300 group-hover:text-background/70">
                       {service.description}
                     </p>
                   </div>
                 </div>
                 <span
-                  className="text-xl font-bold lg:text-2xl"
+                  className="text-xl font-bold lg:text-2xl transition-colors duration-300 group-hover:text-background"
                   style={{ fontFamily: "var(--font-syne)" }}
                 >
                   {service.price}
