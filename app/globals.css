@@ -52,6 +52,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom animation */
+  --animate-spin-slow: spin 20s linear infinite;
 }
 
 @layer base {
@@ -63,17 +66,27 @@
   }
 }
 
+/* Custom animation keyframes */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 20s linear infinite;
+}
+
 .label-text {
   letter-spacing: 0.2em;
 }
 
-.service-row {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.service-row:hover {
-  background-color: #0a0a0a;
-  color: #ffffff;
+/* Premium smooth transitions */
+.premium-transition {
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .geometric-circle {

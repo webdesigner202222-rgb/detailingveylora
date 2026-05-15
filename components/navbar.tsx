@@ -1,21 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background">
+    <nav 
+      className="fixed top-0 left-0 right-0 z-50 bg-background"
+      style={{
+        borderBottom: `1px solid`,
+        borderColor: scrolled ? "var(--border)" : "transparent",
+        transition: "border-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)",
+      }}
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
-            className="text-2xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-syne)" }}
+            className="text-2xl font-bold tracking-tight logo-hover"
+            style={{ 
+              fontFamily: "var(--font-syne)",
+              letterSpacing: "0",
+              transition: "letter-spacing 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)",
+            }}
+            onMouseEnter={(e) => {
+              (e.target as HTMLElement).style.letterSpacing = "0.1em";
+            }}
+            onMouseLeave={(e) => {
+              (e.target as HTMLElement).style.letterSpacing = "0";
+            }}
           >
             APEX
           </Link>
@@ -25,18 +52,21 @@ export function Navbar() {
             <Link
               href="#uslugi"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              style={{ transition: "color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)" }}
             >
               Usługi
             </Link>
             <Link
               href="#cennik"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              style={{ transition: "color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)" }}
             >
               Cennik
             </Link>
             <Link
               href="#kontakt"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              style={{ transition: "color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)" }}
             >
               Kontakt
             </Link>
